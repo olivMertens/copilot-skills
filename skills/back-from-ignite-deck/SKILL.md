@@ -26,10 +26,16 @@ what each answer changes, in [references/intake.md](references/intake.md).
 4. **Demo**: recorded on a real deployment (default), live, or none; which app/resources; budget for running resources (pause them after recording).
 5. **Deliverables**: HTML (always), PDF for reading/sharing (default yes, no notes), PPTX for presenting (default yes, with notes), customer-shareable copy without notes.
 6. **Assets**: official icons available? existing architecture diagram? brand line for the top bar (default "Back from <Event> <Year>").
+7. **Speakers** (the "Who is presenting" slide right after the title): who presents? For **each speaker** ask:
+   full name · role/title as it should appear · company (default Microsoft) · e-mail (also used for the Teams chat link;
+   say if Teams should be hidden) · LinkedIn URL (optional) · **a photo file** (head and shoulders, ≥ 600 px, sent by the
+   person or with their consent) · one sentence on what they cover today (for the notes). No photo → initials avatar.
+   Never search the web for someone's photo and never regenerate a real face with an image model; if the photo is small
+   or blurry, ask for a better one.
 
 ## Locked: same UX/UI for everyone
 Do not restyle, re-theme or re-layout. Only edit `slides.html`, `sources.json`, `links.js`, `config.js` (title, minutes,
-chapters), `deck.json`, media and icons. Reuse the existing components and classes (catalog in
+chapters), `deck.json`, `speakers.json`, media and icons. Reuse the existing components and classes (catalog in
 [references/slide-patterns.md](references/slide-patterns.md)); `engine.html`, `title_art.html` and the look of `deck.css`
 stay as shipped. A new component is allowed only when no pattern fits, built from the same tokens (colors, radii,
 pills, `.rise` animation) and added to `deck.css` with a comment.
@@ -72,6 +78,8 @@ Copy `kit/` into the project as `_build/` (keep `engine.html` untouched), then:
 3. **Slides**: write `slides.html` from the patterns; `sources.json` per slide; `links.js` for "Go further".
 4. **Media** ([references/media.md](references/media.md)): `harvest.py --list/--get <blog>` for product GIFs/screenshots,
    `harvest.py --youtube` for replay thumbnails, declare them in `media/manifest.json` (crops for forms), `python media.py`.
+   Speakers: fill `speakers.json` from intake question 7, put the photos in `media/raw/`, then `python people.py` (after
+   media.py); look at `shots/photo_*.jpg` and set `crop` if the framing is off. `build.py` generates the slide from `{{SPEAKERS}}`.
 5. **Demo** ([references/demo-video.md](references/demo-video.md)): adapt `demo/record.cjs`, record, configure
    `demo/edit.json` stops, `python demo/edit.py`, set `deck.json` `demo.ffWindow`, optional camera keyframes.
 6. **Build and fit**: `python build.py` (use `--allow-missing` while drafting) → `rm fit.css; python build.py; node fit.cjs; python build.py`.
@@ -82,7 +90,7 @@ Copy `kit/` into the project as `_build/` (keep `engine.html` untouched), then:
 9. **Deliver**: say what is verified and what is not; warn that the PPTX contains speaker notes (share the PDF).
 
 Setup once: Python 3.10+ with `pillow python-pptx lxml`, ffmpeg on PATH, Node 18+ and `npm i -D playwright` in `_build`
-(uses installed Chrome/Edge, else `npx playwright install chromium`). Try the kit first: `python make_sample_media.py && python media.py && python build.py`.
+(uses installed Chrome/Edge, else `npx playwright install chromium`). Try the kit first: `python make_sample_media.py && python media.py && python people.py && python build.py`.
 
 ## Quality gates (before saying "done")
 - [ ] Intake answered (or defaults confirmed); customer constraints reflected in the storyline and notes.
@@ -91,7 +99,8 @@ Setup once: Python 3.10+ with `pillow python-pptx lxml`, ffmpeg on PATH, Node 18
 - [ ] `check.cjs`: 0 slides to review, no page errors, → after the demo goes to the next slide; screenshots reviewed by eye.
 - [ ] Every content slide has notes in the fixed format; transitions chain slide to slide; no stale references to removed slides.
 - [ ] Media readable when projected; demo stops explained; icons correct and untiled.
+- [ ] Speakers slide: names, roles, mail/Teams/LinkedIn checked with the speakers; photos supplied by them, sharp and well framed; contact links clickable in PDF and PPTX.
 - [ ] PDF and PPTX exported; links clickable (PDF annotations, PPTX hyperlinks); PowerPoint opens the file without repair.
-- [ ] Paid demo resources paused; no customer media or names pushed to public places.
+- [ ] Paid demo resources paused; no customer media, speaker photos or names pushed to public places.
 
 Lessons learned and fixes for known pitfalls: [references/lessons-learned.md](references/lessons-learned.md).

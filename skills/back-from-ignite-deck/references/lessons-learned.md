@@ -25,6 +25,12 @@ Exports
 - Collect link rectangles only from visible elements of the active slide (hidden slides overlap the viewport).
 - PowerPoint hotspots need a solid fill at 0 % opacity to be clickable; keep them off video areas.
 
+Speakers
+- Ask for the speakers' photos and contacts in the intake; a 150 px Teams avatar looks blurry on a projector even after
+  cleanup, the person's own portrait solved it in one step. Do not look for faces on the web or regenerate them.
+- Export link filters must accept `mailto:` as well as http(s), otherwise contacts are not clickable in the PDF/PPTX.
+
 Process
+- On Windows, Git Bash `/tmp` and Python's `/tmp` are different folders: write temp files inside the project.
 - Use files for scripts rather than shell heredocs (escaping breaks); keep backups before bulk edits.
 - Never push customer names, media or internal details to public repos or external services.

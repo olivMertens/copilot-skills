@@ -16,6 +16,26 @@ Ask in one message, with defaults in brackets so "ok" is a valid answer. Then su
 | 10 | Deliverables | HTML + PDF + PPTX with notes | Export step; a no-notes PPTX if it must be shared. |
 | 11 | Assets available (official icons, architecture diagram, brand rules) | Official icon packs, no diagram | Icons folder, appendix architecture slide (architecture-diagram-author skill). |
 | 12 | Anything to avoid or emphasise (competitors, sensitive projects, cost) | none | Wording in notes; slides to drop. |
+| 13 | Who presents? (one block per speaker, see below) | the user alone | `speakers.json` → "Who is presenting" slide after the title; notes say who covers what. |
+
+## Speakers: what to ask for each person (question 13)
+Ask the user to send this per speaker; nothing is guessed or searched on the web.
+
+| Field | Example | Required | Notes |
+|---|---|---|---|
+| Full name | Alex Martin | yes | as it should appear on the slide |
+| Role / title | Solution Engineer · Cloud & AI | yes | official title; keep it short (one line) |
+| Company | Microsoft | default | |
+| E-mail | alex.martin@contoso.com | yes | gives the mail link and the Teams chat link |
+| Teams chat link | yes | default yes | set `"teams": false` for people outside the tenant |
+| LinkedIn URL | https://www.linkedin.com/in/... | optional | check that it opens |
+| Photo file | alex.jpg | recommended | head and shoulders, at least 600 px, sent by the person or with their consent; none → initials avatar |
+| What they cover today | "the announcements and the demo" | yes | one sentence, used in the speaker notes |
+
+Photo rules: use only the photo the person provides (or one they approve); never search the web for it and never
+regenerate, beautify or "make cooler" a real face with an image model. If the photo is small (people.py warns under
+400 px) or blurry, ask for a better one rather than upscaling. Photos stay in `media/raw/` (git-ignored); keep a
+`speakers.json` with real people local, never in a public repo.
 
 ## Personalisation that is allowed (content and config)
 Customer name and constraints, topic and pillars, slide selection and order, wording, notes, media, sources, links,

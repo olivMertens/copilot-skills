@@ -21,3 +21,10 @@ For diagrams, use the architecture-diagram-author skill (drawio source, verified
 ## Sizes that read well when projected
 Demo player 1000 px wide (theater mode fills the screen); gallery thumbnails ≥ 170 px tall; single clip next to text
 450–770 px; diagrams full width (~1200 px). Everything zooms on click; check the zoom view is sharp.
+
+## Speaker photos (`people.py`)
+Put each photo in `media/raw/` and name it in `speakers.json` ("photo"). `python people.py` (after media.py) crops a
+circle (default: centred, upper part of the image), resizes to 520 px and writes `photo_<key>` to media.json; check
+`shots/photo_<key>.jpg` and set `"crop": {"cx":…, "cy":…, "r":…}` (source pixels) to include the whole head and a bit of
+shoulders. No photo → initials avatar in the deck colours. Only photos supplied by the person; no web search, no AI
+regeneration of faces; ask for a larger photo when people.py warns.

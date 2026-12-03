@@ -7,7 +7,7 @@ its second stop, theater off), opens every zoomable thumbnail in the deck's own 
 rectangle of every link and video. It then writes the **PDF**:
 - one page per slide, then one page per enlarged view right after its slide (readable forms, diagrams, clips);
 - the demo stops as extra pages (frames from the MP4, with their explanation), after the demo slide;
-- clickable links: external URLs (sources, References, replays, go-further), thumbnail → its enlarged page → back,
+- clickable links: external URLs (sources, References, replays, go-further), speaker contacts (`mailto:`, Teams chat, LinkedIn), thumbnail → its enlarged page → back,
   "+N in References" → References page, demo chapters → stop pages.
 
 **export.py** writes the **PPTX** (16:9, image per slide):

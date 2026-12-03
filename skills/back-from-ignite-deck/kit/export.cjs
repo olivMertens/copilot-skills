@@ -42,7 +42,7 @@ const FILES = { // videos that exist as files (better quality than the embedded 
     const box = r => ({ x: r.x, y: r.y, w: r.width, h: r.height });
     const links = [];
     for (const a of root.querySelectorAll('a[href]')) {
-      const href = a.href; if (!/^https?:/.test(href) || !shown(a)) continue;
+      const href = a.href; if (!/^(https?|mailto):/.test(href) || !shown(a)) continue;
       const rs = [...a.getClientRects()].filter(vis);
       if (!rs.length) continue;
       if (a.classList.contains('vid') || a.querySelector('img,h3')) links.push({ href, ...box(a.getBoundingClientRect()) }); // card: one box

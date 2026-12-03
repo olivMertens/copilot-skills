@@ -420,3 +420,15 @@
 /* icons without the gradient tile (readability) */
 .aico{background:none!important;box-shadow:none!important;border-radius:0!important;object-fit:contain}
 #s-screens .gal{grid-template-columns:repeat(6,1fr)}#s-screens .gal .shot{grid-column:span 2}#s-screens .gal .shot:nth-child(4){grid-column:2/span 2}
+
+/* s-speakers: presenter intro (generated from speakers.json). Portrait cards, deck tokens only.
+   Class names avoid .sc (used by the engine) to keep the links free of extra frames. */
+#s-speakers .spk{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+#s-speakers .sp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 30px;border-radius:22px;border:1px solid var(--line);background:var(--panel)}
+#s-speakers .ring{width:250px;height:250px;border-radius:50%;padding:6px;background:linear-gradient(135deg,#3d63ff,#a98bff 55%,#ff6fb5);box-shadow:0 12px 40px color-mix(in srgb,var(--violet) 35%,transparent)}
+#s-speakers .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:4px solid #0d1030}
+#s-speakers .sn{font-size:38px;font-weight:700;margin-top:24px}
+#s-speakers .sr{font-size:22px;color:var(--accent);font-weight:600;margin-top:6px}
+#s-speakers .sw{font-size:17px;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-top:6px}
+#s-speakers .spl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+#s-speakers .spl a{font-size:17px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);color:inherit;text-decoration:none;background:color-mix(in srgb,var(--blue) 14%,transparent)}
