@@ -68,6 +68,37 @@ MSLOGO = ('<svg class="msq" viewBox="0 0 23 23" aria-hidden="true"><rect width="
           '<rect x="12" y="12" width="11" height="11" fill="#ffb900"/></svg>')
 slides = slides.replace("{{MSLOGO}}", MSLOGO)
 slides = slides.replace("{{TITLE_ART}}", (HERE / "title_art.html").read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------- speakers slide, generated from speakers.json
+def speakers_slide():
+    f = HERE / D.get("speakers", "speakers.json")
+    if not f.exists():
+        return ""
+    S = json.loads(f.read_text(encoding="utf-8"))
+    e, cards, says = html.escape, [], []
+    for n, p in enumerate(S["people"]):
+        links = []
+        if p.get("email"):
+            links.append(f'<a href="mailto:{e(p["email"])}" target="_blank" rel="noopener noreferrer">✉ {e(p["email"])}</a>')
+            if p.get("teams", True):
+                links.append(f'<a href="https://teams.microsoft.com/l/chat/0/0?users={e(p["email"])}" target="_blank" rel="noopener noreferrer">Teams chat</a>')
+        if p.get("linkedin"):
+            links.append(f'<a href="{e(p["linkedin"])}" target="_blank" rel="noopener noreferrer">LinkedIn</a>')
+        cards.append(f'<div class="sp rise" style="--i:{n + 2}"><div class="ring"><img src="{{{{IMG:photo_{p["key"]}}}}}" alt="{e(p["name"])}"></div>'
+                     f'<div class="sn">{e(p["name"])}</div><div class="sr">{e(p["role"])}</div><div class="sw">{e(p.get("company", ""))}</div>'
+                     f'<div class="spl">{"".join(links)}</div></div>')
+        says.append(f'<li>{e(p["name"].split()[0])}: “{e(p.get("says", ""))}”</li>')
+    cols = f' style="grid-template-columns:repeat({len(cards)},1fr)"' if len(cards) != 2 else ""
+    return f"""<section class="slide" id="s-speakers" data-seg="0">
+  <div class="kicker rise" style="--i:0">{S.get("kicker", "Your speakers today")}</div>
+  <h2 class="rise" style="--i:1">{S.get("title", "Who is presenting")}</h2>
+  <div class="spk"{cols}>{"".join(cards)}</div>
+  <aside class="notes"><p><b>Key message.</b> Who you will hear today, and who to contact afterwards.</p><p><b>Say, in three points:</b></p><ol>{"".join(says)}<li>“Interrupt us at any time; our mail and Teams contacts are on this slide and in the PDF you’ll receive.”</li></ol><p><b>Transition:</b> “Let’s start with the questions every project meets.”</p><p><b>Details, for questions:</b> the contacts are clickable in the PDF and the PPTX (mail, Teams chat, LinkedIn).</p></aside>
+</section>"""
+
+
+slides = slides.replace("{{SPEAKERS}}", speakers_slide())
 slides = re.sub(r"\{\{IMG:([A-Za-z0-9_-]+)\}\}", img, slides)
 slides = re.sub(r"\{\{ICON:([A-Za-z0-9_-]+)\}\}", icon, slides)
 slides = re.sub(r"\{\{FILE:([A-Za-z0-9_-]+)\}\}", file_, slides)

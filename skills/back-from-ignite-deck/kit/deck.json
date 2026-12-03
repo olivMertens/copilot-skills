@@ -17,6 +17,7 @@
   },
   "noSourcesNeeded": [
     "s-title",
+    "s-speakers",
     "s-agenda",
     "s-links",
     "s-replays",
@@ -57,5 +58,6 @@
       "sessions"
     ],
     "_comment": "build.py refuses to build without this log (except with --allow-missing while drafting)"
-  }
+  },
+  "speakers": "speakers.json"
 }
