@@ -46,5 +46,16 @@
       "s-screens"
     ],
     "_comment": "gallery slides whose enlarged views follow in sequence in PowerPoint (like → in the HTML); other zooms become hidden slides opened by a click"
+  },
+  "research": {
+    "log": "research/facts.md",
+    "requiredSourceTypes": [
+      "book-of-news",
+      "product-blog",
+      "tech-blog",
+      "learn",
+      "sessions"
+    ],
+    "_comment": "build.py refuses to build without this log (except with --allow-missing while drafting)"
   }
 }

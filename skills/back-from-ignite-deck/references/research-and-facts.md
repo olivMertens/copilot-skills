@@ -1,4 +1,23 @@
-# Research and fact-checking
+# Research and fact-checking (mandatory)
+
+No slide is written before this step is done and logged in `kit/research/facts.md` (template included).
+`build.py` enforces it: the log must exist, contain at least one kept source of each mandatory type
+(`book-of-news`, `product-blog`, `tech-blog`, `learn`, `sessions`), list every URL used in `sources.json`, and every
+content slide must have sources. `--allow-missing` only while drafting.
+
+## Tools
+- **Web IQ** first (Microsoft's web index for agents: cited, dated results; MCP server, REST API or SDK, also as the
+  Web Search tool in Foundry and Copilot Studio). If it is not configured, use the agent's built-in web search.
+- Then **open and read** each page you keep (WebFetch or browser): a search snippet is never a source.
+
+## Mandatory searches (adapt product names; log each one)
+| Source type | Where | Example queries |
+|---|---|---|
+| `book-of-news` | news.microsoft.com/events/<event>/<year>/book-of-news | "<Event> <year> Book of News <product>" |
+| `product-blog` | devblogs.microsoft.com, azure.microsoft.com/blog, blog.fabric.microsoft.com, microsoft.com/security/blog | "What's new in <product> <Event> <year>", "<feature> announcement" |
+| `tech-blog` | techcommunity.microsoft.com (product blogs, engineering posts) | "site:techcommunity.microsoft.com <product> <Event> <year>", "<feature> deep dive" |
+| `learn` | learn.microsoft.com (what's new, concepts, how-to, limits, regions) | "<feature> learn", "what's new in <product>" |
+| `sessions` | event session catalog, YouTube replays (BRK/LTG/INV codes) | "<Event> <year> <product> session", "BRK<nnn> replay" |
 
 ## Where to look (in this order)
 1. **Book of News** of the event (all announcements, official wording).

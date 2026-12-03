@@ -192,8 +192,11 @@ Ignite (or Build, or any event)**: one animated, offline HTML file, plus a PDF a
 - Starts with an **intake questionnaire**: customer and audience, what they already run, constraints,
   topic and pillars, duration, language, demo, deliverables. The content adapts; the **UX/UI is locked**,
   so every deck looks and behaves the same.
-- **Research and fact-checking**: Book of News, product blogs, Microsoft Learn and replays. Every claim
-  has a GA / Preview status and a public source: a footer on each slide and a generated References slide.
+- **Mandatory research and fact-checking** before any slide. The agent searches with Web IQ (or its
+  web search) in the Book of News, product blogs, Tech Community technical blogs, Microsoft Learn and the
+  sessions and replays, then logs every search and fact in `research/facts.md`. The build refuses to run
+  without this log. Every claim has a GA / Preview status and a public source: a footer on each slide and
+  a generated References slide.
 - **Real product on screen**: `harvest.py` finds the GIFs and screenshots in a blog post and downloads
   YouTube replay thumbnails; `media.py` converts them (GIF to MP4, readable crops of forms).
 - **Recorded demo with stops**: a Playwright recording of a real deployment, then an ffmpeg edit with

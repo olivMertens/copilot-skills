@@ -125,8 +125,30 @@ REFS = f"""
 last = slides.rindex("</section>") + len("</section>")
 slides = slides[:last] + "\n" + REFS + slides[last:]
 nosrc = [s for s in order if s not in SRC and s not in D.get("noSourcesNeeded", [])]
+
+# ---------------------------------------------------------------- research gate (mandatory)
+# research/facts.md must exist, cover the mandatory source types, and every content slide needs sources.
+REQUIRED_TYPES = D.get("research", {}).get("requiredSourceTypes", ["book-of-news", "product-blog", "tech-blog", "learn", "sessions"])
+facts_file = HERE / D.get("research", {}).get("log", "research/facts.md")
+problems = []
+if not facts_file.exists():
+    problems.append(f"no research log ({facts_file.name}): run the research step first (Web IQ / web search on the mandatory sources)")
+else:
+    log = facts_file.read_text(encoding="utf-8")
+    rows = [r for r in log.splitlines() if r.startswith("|") and "http" in r]
+    missing_types = [t for t in REQUIRED_TYPES if not any(f"| {t} |" in r for r in rows)]
+    if missing_types:
+        problems.append("research log has no source of type: " + ", ".join(missing_types))
+    logged = " ".join(rows)
+    unlogged = sorted({u for v in SRC.values() for _, u in v if u.split("?")[0].rstrip("/") not in logged})
+    if unlogged:
+        problems.append("sources.json URLs not in the research log: " + ", ".join(unlogged[:5]) + (" ..." if len(unlogged) > 5 else ""))
 if nosrc:
-    print("warn: slides without sources:", nosrc)
+    problems.append("content slides without sources: " + ", ".join(nosrc))
+if problems:
+    if not ALLOW_MISSING:
+        sys.exit("research gate failed:\n  - " + "\n  - ".join(problems) + "\n(fix it, or build with --allow-missing while drafting)")
+    print("warn: research gate:", " | ".join(problems))
 
 # ---------------------------------------------------------------- config, CSS, demo chapters
 config = (HERE / D["config"]).read_text(encoding="utf-8").replace("__LINKS__", (HERE / D["links"]).read_text(encoding="utf-8").strip())

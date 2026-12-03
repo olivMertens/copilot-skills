@@ -44,8 +44,8 @@ between stops, → at the end leaves the demo · source footer on every slide + 
 - **Value first**: every slide answers "why should this customer care"; open with the questions the customer will ask
   (agenda as 3–5 questions), not a product list. Challenge slides that do not fit the customer's stack and say so in the
   notes (e.g. an AKS-only feature for a customer on another Kubernetes: notes only, "not a fit today").
-- **Status on every claim**: GA / Preview / Limited preview pill; verify on Microsoft Learn or the product blog when a
-  recap and the blog disagree. Vendor benchmarks are labelled as vendor numbers.
+- **Status on every claim**: GA / Preview / Limited preview pill, taken from the research log; verify on Microsoft Learn
+  or the product blog when a recap and the blog disagree. Vendor benchmarks are labelled as vendor numbers.
 - **Readable**: nothing below ~15 px at 1600×900; big media (demo player ≥ 1000 px wide, diagrams full width); crop
   screenshots so form fields are legible; run `fit.cjs` so each slide fills its height.
 - **Icons**: official product icons only, the right one per product, shown without a background tile.
@@ -58,10 +58,15 @@ between stops, → at the end leaves the demo · source footer on every slide + 
 
 ## Workflow
 Copy `kit/` into the project as `_build/` (keep `engine.html` untouched), then:
-1. **Research** ([references/research-and-facts.md](references/research-and-facts.md)): Book of News, "What's new … <Event>"
-   product blogs, Learn "what's new", session catalog and replays. Use Web IQ / web search for discovery, then open and
-   read each source. Build a facts table (claim · status · date · URL). Privacy: never put the customer name or internal
-   details in search queries or external requests.
+1. **Research — MANDATORY, before any slide** ([references/research-and-facts.md](references/research-and-facts.md)).
+   Search with **Web IQ** (MCP server or API when configured) or, failing that, the agent's web search tool, then open
+   and read every page you keep. All five source types are required:
+   **Book of News** of the event · **product blogs** ("What's new in <product> at <Event>": devblogs, Azure blog, Fabric
+   blog) · **technical blogs** (Microsoft Tech Community product blogs) · **Microsoft Learn** (what's new, concepts,
+   how-to, limits) · **sessions and replays** (catalog, YouTube with the demo minute). Write `research/facts.md`
+   (searches run, facts with status/date/URL/slide, fit for this customer). `build.py` refuses to build if the log is
+   missing, lacks one of the five source types, if a URL in `sources.json` is not in the log, or if a content slide has
+   no source. Privacy: product and feature names only in queries, never the customer.
 2. **Storyline** ([references/storyline-and-notes.md](references/storyline-and-notes.md)): agenda questions → chapters
    (`data-seg`, `config.js` segments) → one key message per slide → transitions. Get a quick OK on the outline.
 3. **Slides**: write `slides.html` from the patterns; `sources.json` per slide; `links.js` for "Go further".
@@ -81,6 +86,7 @@ Setup once: Python 3.10+ with `pillow python-pptx lxml`, ffmpeg on PATH, Node 18
 
 ## Quality gates (before saying "done")
 - [ ] Intake answered (or defaults confirmed); customer constraints reflected in the storyline and notes.
+- [ ] `research/facts.md` complete: Web IQ / web searches logged on the five mandatory source types (Book of News, product blogs, Tech Community technical blogs, Learn, sessions/replays); build passes without `--allow-missing`.
 - [ ] Every claim has a status pill or a status in the notes, and a checked public source; no invented feature, number or date.
 - [ ] `check.cjs`: 0 slides to review, no page errors, → after the demo goes to the next slide; screenshots reviewed by eye.
 - [ ] Every content slide has notes in the fixed format; transitions chain slide to slide; no stale references to removed slides.
