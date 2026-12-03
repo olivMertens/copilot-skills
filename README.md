@@ -182,6 +182,36 @@ Use for "build a reveal.js deck", "walk the room through this architecture step 
 Use for "interactive workshop deck", "atelier interactif", "co-design session with polls and a
 live simulation", or "reuse this workshop design for another subject".
 
+### Back from Ignite Deck
+
+[`back-from-ignite-deck`](skills/back-from-ignite-deck/SKILL.md) builds a **customer briefing deck after
+Ignite (or Build, or any event)**: one animated, offline HTML file, plus a PDF and a PowerPoint export.
+
+![Feature cards with GA / Preview pills](skills/back-from-ignite-deck/assets/preview-cards.jpg)
+
+- Starts with an **intake questionnaire**: customer and audience, what they already run, constraints,
+  topic and pillars, duration, language, demo, deliverables. The content adapts; the **UX/UI is locked**,
+  so every deck looks and behaves the same.
+- **Mandatory research and fact-checking** before any slide. The agent searches with Web IQ (or its
+  web search) in the Book of News, product blogs, Tech Community technical blogs, Microsoft Learn and the
+  sessions and replays, then logs every search and fact in `research/facts.md`. The build refuses to run
+  without this log. Every claim has a GA / Preview status and a public source: a footer on each slide and
+  a generated References slide.
+- **Real product on screen**: `harvest.py` finds the GIFs and screenshots in a blog post and downloads
+  YouTube replay thumbnails; `media.py` converts them (GIF to MP4, readable crops of forms).
+- **Recorded demo with stops**: a Playwright recording of a real deployment, then an ffmpeg edit with
+  zoom stops and explanations. In the deck the demo auto-pauses at each stop, switches to theater mode
+  and lists its chapters with icons.
+- **Speaker notes in a fixed format** (key message, three points, transition, details) and a
+  two-sentence explainer for newcomers.
+- **Readability and checks**: `fit.cjs` fills each slide; `check.cjs` tests overflow, footers, notes,
+  galleries, the demo end and page errors, and screenshots every slide.
+- **Exports**: a PDF with an enlarged page per zoomable capture, a page per demo stop and clickable
+  links; a PPTX with the real videos embedded, link hotspots, hidden zoom slides and speaker notes.
+- The kit includes a fictional example deck that builds offline with generated media.
+
+Use for "back from Ignite deck", "présentation retour d'Ignite", "what's new at Ignite for <customer>".
+
 ## Structure
 
 ```text
@@ -195,6 +225,10 @@ skills/
     SKILL.md
     scripts/       # theme_prevaiq.py (applies the prevaiq colour theme to a .drawio)
     references/    # themes.md (default and prevaiq palettes, role styles)
+  back-from-ignite-deck/
+    SKILL.md       # intake questionnaire, locked UX/UI, workflow, quality gates
+    references/    # intake, research-and-facts, storyline-and-notes, slide-patterns, media, demo-video, export, lessons-learned
+    kit/           # engine.html + build.py, deck.css, example deck, media/harvest, fit/check, demo record/edit, PDF/PPTX export
   build-presentation/
     SKILL.md
   container-engine-compat/
