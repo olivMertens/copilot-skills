@@ -9,3 +9,6 @@ node_modules/
 # Logs & artefacts temporaires
 logs/
 *.log
+
+# Python
+__pycache__/
